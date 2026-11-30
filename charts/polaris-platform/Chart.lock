@@ -4,6 +4,6 @@ dependencies:
   version: 6.2.4
 - name: polaris-asset-discovery
   repository: file://../polaris-asset-discovery
-  version: 0.1.83
-digest: sha256:d170ef04d8264e398d522039ae644878ccf23aef670e0b3c8c25e0c99573abdb
-generated: "2026-11-26T18:16:27.267366+01:00"
+  version: 0.1.84
+digest: sha256:96826ab2bffe36ce3dda8d2ec0fd92f3a3a4fed5567c2f9985480629636d40f3
+generated: "2026-11-30T16:08:16.153422+01:00"
