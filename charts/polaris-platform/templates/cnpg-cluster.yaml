@@ -136,6 +136,11 @@ spec:
       secretAccessKey:
         name: {{ .Values.postgres.backup.credentialsSecret.name }}
         key: {{ .Values.postgres.backup.credentialsSecret.secretAccessKeyKey }}
+      {{- with .Values.postgres.backup.credentialsSecret.regionKey }}
+      region:
+        name: {{ $.Values.postgres.backup.credentialsSecret.name }}
+        key: {{ . }}
+      {{- end }}
     wal:
       compression: {{ .Values.postgres.backup.walCompression }}
       maxParallel: {{ .Values.postgres.backup.walMaxParallel }}

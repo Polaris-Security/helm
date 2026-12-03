@@ -594,6 +594,12 @@ postgres:
       name: minio
       accessKeyIdKey: ACCESS_KEY_ID
       secretAccessKeyKey: ACCESS_SECRET_KEY
+      # Key in the same Secret holding the S3 region, e.g. REGION with the value
+      # eu-central-1. Empty ⇒ no region is passed and barman-cloud uses its default
+      # (us-east-1). Set it when the provider signs requests for a specific region, such as
+      # a MinIO with a site region configured, which otherwise rejects the uploads with
+      # AuthorizationHeaderMalformed. The plugin reads the region only from a Secret.
+      regionKey: ""
 
   # Bootstrap the cluster by restoring from the object store instead of initialising an
   # empty database. Deliberately separate from backup.enabled — archiving backups and
@@ -652,7 +658,8 @@ externalSecrets:
   # vault path below. Ignored unless postgres.backup.enabled is also true.
   backupCredentials:
     enabled: false
-    # Vault key holding ACCESS_KEY_ID / ACCESS_SECRET_KEY properties.
+    # Vault key holding ACCESS_KEY_ID / ACCESS_SECRET_KEY properties, and the region
+    # property when postgres.backup.credentialsSecret.regionKey is set.
     remoteKey: kv/polaris
     # Name of the store to read from. Empty ⇒ externalSecrets.secretStore.name.
     secretStoreRef:
