@@ -8,7 +8,7 @@
 
 image:
   repository: docker.io/polarissecurity/asset-discovery
-  tag: 0.99.172
+  tag: 0.99.173
   pullPolicy: IfNotPresent
 
 imagePullSecrets: []
