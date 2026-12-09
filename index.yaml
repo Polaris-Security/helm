@@ -2,6 +2,39 @@ apiVersion: v1
 entries:
   polaris:
   - apiVersion: v2
+    appVersion: 0.99.176
+    created: "2026-12-09T11:39:35.244355025Z"
+    dependencies:
+    - condition: valkey.enabled
+      name: valkey
+      repository: https://charts.bitnami.com/bitnami
+      version: 6.2.4
+    - alias: assetDiscovery
+      condition: assetDiscovery.enabled
+      name: polaris-asset-discovery
+      repository: file://../polaris-asset-discovery
+      version: ~0.1.0
+    description: Polaris Security platform — Django/Celery backend, SPA frontend and
+      the supporting Postgres, Valkey, embedding and observability components.
+    digest: e32c2bdd20a4ac75b9282af93b6fabf9c7116e6f5aa1c48565f3811b496772c2
+    home: https://github.com/Polaris-Security/polaris-helm
+    keywords:
+    - security
+    - incident-response
+    - django
+    - celery
+    kubeVersion: '>=1.25.0-0'
+    maintainers:
+    - email: eddie@vels.online
+      name: Eddie Vels
+    name: polaris
+    sources:
+    - https://github.com/Polaris-Security/polaris-helm
+    type: application
+    urls:
+    - https://github.com/Polaris-Security/helm/releases/download/polaris-1.1.229/polaris-1.1.229.tgz
+    version: 1.1.229
+  - apiVersion: v2
     appVersion: 0.99.175
     created: "2026-12-07T16:41:36.858194818Z"
     dependencies:
@@ -6856,6 +6889,29 @@ entries:
     version: 1.1.0
   polaris-asset-discovery:
   - apiVersion: v2
+    appVersion: 0.99.176
+    created: "2026-12-09T11:39:35.510020947Z"
+    description: Polaris Asset Discovery — reports the workloads running in a Kubernetes
+      cluster, their versions and how they are exposed, to Polaris as Workload Assets.
+    digest: 40eab77461fbd9fe4f54b726210c08c49684c2a5ec82e7bb16c18b1914188fce
+    home: https://github.com/Polaris-Security/polaris-helm
+    keywords:
+    - security
+    - inventory
+    - kubernetes
+    kubeVersion: '>=1.25.0-0'
+    maintainers:
+    - email: eddie@vels.online
+      name: Eddie Vels
+    name: polaris-asset-discovery
+    sources:
+    - https://github.com/Polaris-Security/polaris-helm
+    - https://github.com/Polaris-Security/polaris-security/tree/main/asset-discovery
+    type: application
+    urls:
+    - https://github.com/Polaris-Security/helm/releases/download/polaris-asset-discovery-0.1.97/polaris-asset-discovery-0.1.97.tgz
+    version: 0.1.97
+  - apiVersion: v2
     appVersion: 0.99.175
     created: "2026-12-07T16:41:37.14145876Z"
     description: Polaris Asset Discovery — reports the workloads running in a Kubernetes
@@ -9063,4 +9119,4 @@ entries:
     urls:
     - https://github.com/Polaris-Security/helm/releases/download/polaris-asset-discovery-0.1.0/polaris-asset-discovery-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-07T16:41:37.142593657Z"
+generated: "2026-12-09T11:39:35.510579895Z"
